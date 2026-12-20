@@ -1,0 +1,9 @@
+run_utc,key,value,as_of,status,source
+2026-12-20T14:55:37Z,BIRET,318.17,2026-12-18,seed,Manual seed: BSE close (Business Standard)
+2026-12-20T14:55:37Z,EMBASSY,432.0,2026-12-13,seed,Manual seed: SectorAlpha
+2026-12-20T14:55:37Z,MINDSPACE,500.0,2026-12-13,seed,Manual seed: SectorAlpha
+2026-12-20T14:55:37Z,KRT,112.0,2026-12-13,seed,Manual seed: SectorAlpha
+2026-12-20T14:55:37Z,NXST,162.0,2026-12-13,seed,Manual seed: SectorAlpha
+2026-12-20T14:55:37Z,biret_52w_high,376.5,2026-12-14,seed,Manual seed: Shreni
+2026-12-20T14:55:37Z,biret_52w_low,302.0,2026-12-14,seed,Manual seed: Shreni
+2026-12-20T14:55:37Z,gsec_10y,0.073,2026-12-16,seed,Manual seed: 10Y G-sec ~7.2-7.3%

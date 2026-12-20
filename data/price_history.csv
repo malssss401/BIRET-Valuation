@@ -7,3 +7,11 @@ run_utc,key,value,as_of,status,source
 2026-12-20T14:55:37Z,biret_52w_high,376.5,2026-12-14,seed,Manual seed: Shreni
 2026-12-20T14:55:37Z,biret_52w_low,302.0,2026-12-14,seed,Manual seed: Shreni
 2026-12-20T14:55:37Z,gsec_10y,0.073,2026-12-16,seed,Manual seed: 10Y G-sec ~7.2-7.3%
+2026-12-20T15:36:01Z,BIRET,317.84,2026-12-18,ok,Yahoo Finance (BIRET.NS)
+2026-12-20T15:36:01Z,EMBASSY,421.79,2026-12-18,ok,Yahoo Finance (EMBASSY.NS)
+2026-12-20T15:36:01Z,MINDSPACE,506.7,2026-12-18,ok,Yahoo Finance (MINDSPACE.NS)
+2026-12-20T15:36:01Z,KRT,112.0,2026-12-13,kept,Manual seed: SectorAlpha
+2026-12-20T15:36:01Z,NXST,162.18,2026-12-18,ok,Yahoo Finance (NXST.NS)
+2026-12-20T15:36:01Z,biret_52w_high,375.69,2026-12-18,ok,"Yahoo Finance (BIRET.NS), 1y daily range"
+2026-12-20T15:36:01Z,biret_52w_low,300.0,2026-12-18,ok,"Yahoo Finance (BIRET.NS), 1y daily range"
+2026-12-20T15:36:01Z,gsec_10y,0.0728,2026-11-01,ok,FRED / OECD INDIRLTLT01STM (monthly avg.)

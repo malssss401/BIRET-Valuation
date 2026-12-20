@@ -1,53 +1,53 @@
 {
-  "run_utc": "2026-12-20T14:55:37Z",
+  "run_utc": "2026-12-20T15:36:01Z",
   "prices": {
     "BIRET": {
-      "value": 318.17,
+      "value": 317.84,
       "date": "2026-12-18",
-      "source": "Manual seed: BSE close (Business Standard)",
-      "status": "seed"
+      "source": "Yahoo Finance (BIRET.NS)",
+      "status": "ok"
     },
     "EMBASSY": {
-      "value": 432.0,
-      "date": "2026-12-13",
-      "source": "Manual seed: SectorAlpha",
-      "status": "seed"
+      "value": 421.79,
+      "date": "2026-12-18",
+      "source": "Yahoo Finance (EMBASSY.NS)",
+      "status": "ok"
     },
     "MINDSPACE": {
-      "value": 500.0,
-      "date": "2026-12-13",
-      "source": "Manual seed: SectorAlpha",
-      "status": "seed"
+      "value": 506.7,
+      "date": "2026-12-18",
+      "source": "Yahoo Finance (MINDSPACE.NS)",
+      "status": "ok"
     },
     "KRT": {
       "value": 112.0,
       "date": "2026-12-13",
       "source": "Manual seed: SectorAlpha",
-      "status": "seed"
+      "status": "kept"
     },
     "NXST": {
-      "value": 162.0,
-      "date": "2026-12-13",
-      "source": "Manual seed: SectorAlpha",
-      "status": "seed"
+      "value": 162.18,
+      "date": "2026-12-18",
+      "source": "Yahoo Finance (NXST.NS)",
+      "status": "ok"
     }
   },
   "biret_52w_high": {
-    "value": 376.5,
-    "date": "2026-12-14",
-    "source": "Manual seed: Shreni",
-    "status": "seed"
+    "value": 375.69,
+    "date": "2026-12-18",
+    "source": "Yahoo Finance (BIRET.NS), 1y daily range",
+    "status": "ok"
   },
   "biret_52w_low": {
-    "value": 302.0,
-    "date": "2026-12-14",
-    "source": "Manual seed: Shreni",
-    "status": "seed"
+    "value": 300.0,
+    "date": "2026-12-18",
+    "source": "Yahoo Finance (BIRET.NS), 1y daily range",
+    "status": "ok"
   },
   "gsec_10y": {
-    "value": 0.073,
-    "date": "2026-12-16",
-    "source": "Manual seed: 10Y G-sec ~7.2-7.3%",
-    "status": "seed"
+    "value": 0.0728,
+    "date": "2026-11-01",
+    "source": "FRED / OECD INDIRLTLT01STM (monthly avg.)",
+    "status": "ok"
   }
 }

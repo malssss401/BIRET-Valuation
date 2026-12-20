@@ -32,7 +32,7 @@ assert md["biret_52w_high"]["value"] == BASE["biret_52w_high"]["value"]
 assert md["gsec_10y"]["status"] == "kept"
 
 # 3. Yahoo down: Google fallback used
-md = run(lambda s: None, lambda s: (BASE["prices"][s]["value"] * 0.99, T), lambda: None)
+md = run(lambda s: None, lambda s: (BASE["prices"][s.split(":")[0]]["value"] * 0.99, T), lambda: None)
 assert all(v["status"] == "ok" and v["source"].startswith("Google") for v in md["prices"].values())
 
 # 4. Everything down: all values kept, nothing changes

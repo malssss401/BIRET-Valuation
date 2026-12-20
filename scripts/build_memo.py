@@ -207,7 +207,7 @@ rt.setStyle(TableStyle([("FONT", (0, 0), (-1, 0), "LSB", 8), ("BACKGROUND", (0, 
 story.append(rt)
 story.append(Spacer(1, 6))
 story.append(Paragraph(f"Sources: BIRET Q2 FY27 investor presentation and results; FY26 Annual Report; peer Q2 FY27 results; exchange prices to {PXD} (auto-refreshed). "
-                       "Full source list and cell-level notes in the Excel model (Sources sheet). Prepared by [Your Name] as an independent educational project; "
+                       "Full source list and cell-level notes in the Excel model (Sources sheet). Prepared by Malaveka as an independent educational project; "
                        "not investment advice and not affiliated with Brookfield.", st["sm"]))
 
 doc = SimpleDocTemplate(str(ROOT / "memo" / "BIRET_Investment_Memo.pdf"), pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm,

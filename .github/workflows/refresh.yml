@@ -1,9 +1,11 @@
 # Daily market-data refresh for the BIRET valuation model.
+# Runs after NSE close on weekdays, rebuilds the workbook, memo, charts and README,
+# and commits only if something changed. A failed step commits nothing.
 name: Refresh market data
 
 on:
   schedule:
-    - cron: "17 11 * * 1-5"   # 16:47 IST, Mon-Fri
+    - cron: "17 11 * * 1-5"   # 16:47 IST, Mon-Fri (GitHub may start scheduled runs late)
   workflow_dispatch:
     inputs:
       gsec_override:
@@ -44,7 +46,14 @@ jobs:
       - name: Run pipeline
         env:
           GSEC_10Y_OVERRIDE: ${{ github.event.inputs.gsec_override }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python scripts/run_pipeline.py
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "### Market data" >> "$GITHUB_STEP_SUMMARY"
+          python -c "import json;d=json.load(open('data/market_data.json'));print('| Key | Value | As of | Status |\n|---|---:|---|---|');[print(f\"| {k} | {v['value']} | {v['date']} | {v['status']} |\") for k,v in d['prices'].items()];[print(f\"| {k} | {d[k]['value']} | {d[k]['date']} | {d[k]['status']} |\") for k in ('biret_52w_high','biret_52w_low','gsec_10y')]" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit changes
         run: |

@@ -72,17 +72,19 @@ def yahoo_history(symbol: str):
     return None
 
 
-def google_price(nse_symbol: str):
-    """Fallback: last price from the Google Finance quote page. Returns (price, date) or None."""
+def google_price(gsym: str):
+    """Fallback: last price from the Google Finance quote page, e.g. "KRT:NSE" or "544481:BOM".
+    Returns (price, date) or None."""
     import requests
 
     try:
-        r = requests.get(f"https://www.google.com/finance/quote/{nse_symbol}:NSE", headers=UA, timeout=20)
+        r = requests.get(f"https://www.google.com/finance/quote/{gsym}", headers=UA, timeout=20)
         m = re.search(r'data-last-price="([\d.]+)"', r.text)
         if r.ok and m:
             return float(m.group(1)), TODAY
+        log(f"  google {gsym}: no price on page (HTTP {r.status_code})")
     except Exception as e:
-        log(f"  google {nse_symbol} failed: {e}")
+        log(f"  google {gsym} failed: {e}")
     return None
 
 
@@ -129,9 +131,13 @@ def refresh(md: dict) -> dict:
                 for k, v in (("biret_52w_high", hi), ("biret_52w_low", lo)):
                     md[k] = accept(md[k], v, when, src + ", 1y daily range", PRICE_STALE_DAYS, k)
         else:
-            g = google_price(nse)
+            g, gsym = None, None
+            for gsym in (f"{nse}:NSE", f"{bse}:BOM"):
+                g = google_price(gsym)
+                if g:
+                    break
             if g:
-                md["prices"][key] = accept(prev, g[0], g[1], f"Google Finance ({nse}:NSE)", PRICE_STALE_DAYS, key)
+                md["prices"][key] = accept(prev, g[0], g[1], f"Google Finance ({gsym})", PRICE_STALE_DAYS, key)
             else:
                 log(f"  {key}: all sources failed; keeping last good value")
                 md["prices"][key] = {**prev, "status": "kept"}

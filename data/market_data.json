@@ -1,5 +1,5 @@
 {
-  "run_utc": "2026-12-20T15:47:45Z",
+  "run_utc": "2026-12-20T15:54:45Z",
   "prices": {
     "BIRET": {
       "value": 317.84,
@@ -20,10 +20,10 @@
       "status": "ok"
     },
     "KRT": {
-      "value": 112.0,
-      "date": "2026-12-13",
-      "source": "Manual seed: SectorAlpha",
-      "status": "kept"
+      "value": 111.89,
+      "date": "2026-12-18",
+      "source": "Yahoo Finance (KRT-RR.NS, via search)",
+      "status": "ok"
     },
     "NXST": {
       "value": 162.18,

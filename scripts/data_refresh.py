@@ -41,6 +41,8 @@ TICKERS = {
     "KRT": ("KRT", "544481"),
     "NXST": ("NXST", "543913"),
 }
+YAHOO_NSE = {"KRT": "KRT-RR"}  # Yahoo lists REIT units under a different code for some trusts
+
 NAMES = {  # used for Yahoo symbol search when the fixed codes return nothing
     "BIRET": "Brookfield India Real Estate Trust",
     "EMBASSY": "Embassy Office Parks REIT",
@@ -170,8 +172,9 @@ def refresh(md: dict) -> dict:
     for key, (nse, bse) in TICKERS.items():
         prev = md["prices"][key]
         got, src = None, None
-        tried = {f"{nse}.NS", f"{bse}.BO"}
-        for sym in [f"{nse}.NS", f"{bse}.BO"] + [None]:
+        ysym = YAHOO_NSE.get(key, nse)
+        tried = {f"{ysym}.NS", f"{bse}.BO"}
+        for sym in [f"{ysym}.NS", f"{bse}.BO"] + [None]:
             if sym is None:  # fixed codes failed: let Yahoo tell us its symbol
                 for alt in yahoo_search(NAMES[key], tried):
                     res = yahoo_history(alt)

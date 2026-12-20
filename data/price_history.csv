@@ -39,3 +39,11 @@ run_utc,key,value,as_of,status,source
 2026-12-20T16:07:10Z,biret_52w_high,375.69,2026-12-18,ok,"Yahoo Finance (BIRET.NS), 1y daily range"
 2026-12-20T16:07:10Z,biret_52w_low,300.0,2026-12-18,ok,"Yahoo Finance (BIRET.NS), 1y daily range"
 2026-12-20T16:07:10Z,gsec_10y,0.0728,2026-11-01,ok,FRED / OECD INDIRLTLT01STM (monthly avg.)
+2026-12-20T16:30:41Z,BIRET,317.84,2026-12-18,ok,Yahoo Finance (BIRET.NS)
+2026-12-20T16:30:41Z,EMBASSY,421.79,2026-12-18,ok,Yahoo Finance (EMBASSY.NS)
+2026-12-20T16:30:41Z,MINDSPACE,506.7,2026-12-18,ok,Yahoo Finance (MINDSPACE.NS)
+2026-12-20T16:30:41Z,KRT,111.89,2026-12-18,ok,Yahoo Finance (KRT-RR.NS)
+2026-12-20T16:30:41Z,NXST,162.18,2026-12-18,ok,Yahoo Finance (NXST.NS)
+2026-12-20T16:30:41Z,biret_52w_high,375.69,2026-12-18,ok,"Yahoo Finance (BIRET.NS), 1y daily range"
+2026-12-20T16:30:41Z,biret_52w_low,300.0,2026-12-18,ok,"Yahoo Finance (BIRET.NS), 1y daily range"
+2026-12-20T16:30:41Z,gsec_10y,0.0728,2026-11-01,ok,FRED / OECD INDIRLTLT01STM (monthly avg.)

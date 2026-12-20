@@ -1,5 +1,5 @@
 {
-  "run_utc": "2026-12-20T15:54:45Z",
+  "run_utc": "2026-12-20T16:07:10Z",
   "prices": {
     "BIRET": {
       "value": 317.84,
@@ -22,7 +22,7 @@
     "KRT": {
       "value": 111.89,
       "date": "2026-12-18",
-      "source": "Yahoo Finance (KRT-RR.NS, via search)",
+      "source": "Yahoo Finance (KRT-RR.NS)",
       "status": "ok"
     },
     "NXST": {
@@ -48,6 +48,6 @@
     "value": 0.0728,
     "date": "2026-11-01",
     "source": "FRED / OECD INDIRLTLT01STM (monthly avg.)",
-    "status": "kept"
+    "status": "ok"
   }
 }

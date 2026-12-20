@@ -6,7 +6,7 @@ An Excel valuation of India's only fully institutionally managed office REIT. It
 
 <!-- AUTO:START -->
 > **Base case:** blended value **₹341 / unit** vs CMP ₹317.84 (18-Dec-2026) → **+7.3%** (neutral); FY28E distribution yield 7.7%; P/NAV 0.81x; implied cap rate at CMP 7.62%.  
-> Market data auto-refreshed 2026-12-20 15:54 UTC (1 feed(s) not refreshed — see Market_Data sheet). Fundamentals as at 30-Sep-2026 (Q2 FY27). Educational project, not investment advice.
+> Market data auto-refreshed 2026-12-20 16:07 UTC (all feeds live). Fundamentals as at 30-Sep-2026 (Q2 FY27). Educational project, not investment advice.
 
 | Method | Low | Base | High | Weight |
 |---|---:|---:|---:|---:|

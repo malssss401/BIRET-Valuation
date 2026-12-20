@@ -987,8 +987,9 @@ for i, (k, lab, rec, fmt) in enumerate(feed):
     put(mk, f"F{r}", rec["source"], SUB)
     st_ = rec["status"]
     put(mk, f"G{r}", st_, Font(name=FONT, size=10, bold=True, color="008000" if st_ == "ok" else "C00000"), align="center")
-put(mk, "B15", "Last refresh run (UTC)", bold=True)
-put(mk, "D15", MD["run_utc"], BLUE)
+put(mk, "B15", "Last refresh run (IST)", bold=True)
+_run = dt.datetime.fromisoformat(MD["run_utc"].replace("Z", "+00:00")) + dt.timedelta(hours=5, minutes=30)
+put(mk, "D15", _run.strftime("%d-%b-%Y %I:%M %p IST"), BLUE)
 put(mk, "B16", "Status legend: ok = fetched this run · stale = source date older than tolerance · kept = fetch failed, last good value retained · seed = manual starting value.", SUB)
 
 order = ["Cover", "Dashboard", "Inputs", "Market_Data", "Portfolio", "NOI_Build", "NAV", "DCF", "FFO_DDM", "Comps", "Sensitivity", "Sources"]

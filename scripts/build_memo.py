@@ -244,7 +244,7 @@ flag = "all feeds live" if all(x == "ok" for x in status) else f"{sum(x != 'ok' 
 gen = (f"> **Base case:** blended value **₹{tgt:,.0f} / unit** vs CMP ₹{cmp_:,.2f} ({PXD}) → **{up:+.1%}** "
        f"({view.lower()}); FY28E distribution yield {F['E19'].value:.1%}; P/NAV {cmp_ / I['C11'].value:.2f}x; "
        f"implied cap rate at CMP {N['E37'].value:.2%}.  \n"
-       f"> Market data auto-refreshed {str(MDS['D15'].value).replace('T', ' ')[:16]} UTC ({flag}). Fundamentals as at 30-Sep-2026 (Q2 FY27). "
+       f"> Market data auto-refreshed {MDS['D15'].value} ({flag}). Fundamentals as at 30-Sep-2026 (Q2 FY27). "
        f"Educational project, not investment advice.\n\n"
        "| Method | Low | Base | High | Weight |\n|---|---:|---:|---:|---:|\n"
        + "".join(f"| {m[0]} | {m[1]:,.0f} | {m[2]:,.0f} | {m[3]:,.0f} | {(f'{m[4]:.0%}' if m[4] else '—')} |\n" for m in methods)

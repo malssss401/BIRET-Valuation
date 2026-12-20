@@ -1,5 +1,5 @@
 {
-  "run_utc": "2026-12-20T15:36:01Z",
+  "run_utc": "2026-12-20T15:47:45Z",
   "prices": {
     "BIRET": {
       "value": 317.84,
@@ -48,6 +48,6 @@
     "value": 0.0728,
     "date": "2026-11-01",
     "source": "FRED / OECD INDIRLTLT01STM (monthly avg.)",
-    "status": "ok"
+    "status": "kept"
   }
 }

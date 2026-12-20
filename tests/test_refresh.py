@@ -19,14 +19,14 @@ def run(yahoo, google, fred, bse=lambda s: None):
 
 
 # 1. Normal day: Yahoo works for everything
-md = run(lambda s: (BASE["prices"][s.split(".")[0] if s.endswith(".NS") else "BIRET"]["value"] * 1.01, T, 380.0, 300.0),
+md = run(lambda s: (BASE["prices"][s.split(".")[0].split("-")[0] if s.endswith(".NS") else "BIRET"]["value"] * 1.01, T, 380.0, 300.0),
          lambda s: None, lambda: (0.0725, T - dt.timedelta(days=40)))
 assert all(v["status"] == "ok" for v in md["prices"].values()), md["prices"]
 assert md["biret_52w_high"]["value"] == 380.0 and md["gsec_10y"]["status"] == "ok"
 
 # 2. Bad tick: a 60% jump is rejected and the last good value kept
 md = run(lambda s: (BASE["prices"]["BIRET"]["value"] * 1.6, T, 999.0, 1.0) if "BIRET" in s or "543261" in s
-         else (BASE["prices"][s.split(".")[0]]["value"], T, 1, 1) if s.endswith(".NS") else None,
+         else (BASE["prices"][s.split(".")[0].split("-")[0]]["value"], T, 1, 1) if s.endswith(".NS") else None,
          lambda s: None, lambda: None)
 assert md["prices"]["BIRET"]["status"] == "kept" and md["prices"]["BIRET"]["value"] == BASE["prices"]["BIRET"]["value"]
 assert md["biret_52w_high"]["value"] == BASE["biret_52w_high"]["value"]

@@ -41,6 +41,13 @@ TICKERS = {
     "KRT": ("KRT", "544481"),
     "NXST": ("NXST", "543913"),
 }
+NAMES = {  # used for Yahoo symbol search when the fixed codes return nothing
+    "BIRET": "Brookfield India Real Estate Trust",
+    "EMBASSY": "Embassy Office Parks REIT",
+    "MINDSPACE": "Mindspace Business Parks REIT",
+    "KRT": "Knowledge Realty Trust",
+    "NXST": "Nexus Select Trust",
+}
 MAX_JUMP = 0.25          # reject a price moving >25% vs last good value
 PRICE_STALE_DAYS = 6     # covers weekends + one holiday
 GSEC_STALE_DAYS = 120    # FRED/OECD series is monthly and lags ~1-2 months
@@ -72,6 +79,38 @@ def yahoo_history(symbol: str):
     return None
 
 
+def yahoo_search(name: str, tried: set) -> list:
+    """Ask Yahoo which symbols it uses for this name (Indian listings only)."""
+    try:
+        import yfinance as yf
+        quotes = yf.Search(name, max_results=8).quotes
+        syms = [q.get("symbol") for q in quotes if q.get("symbol", "").endswith((".NS", ".BO"))]
+        syms = [x for x in syms if x not in tried]
+        if syms:
+            log(f"  yahoo search '{name}' -> {syms}")
+        return syms
+    except Exception as e:
+        log(f"  yahoo search '{name}' failed: {e}")
+        return []
+
+
+def bse_price(scrip: str):
+    """Fallback: BSE's public quote API (used by bseindia.com). Returns (price, date) or None."""
+    import requests
+
+    url = f"https://api.bseindia.com/BseIndiaAPI/api/getScripHeaderData/w?Debtflag=&scripcode={scrip}&seriesid="
+    hdr = {**UA, "Referer": "https://www.bseindia.com/", "Origin": "https://www.bseindia.com", "Accept": "application/json"}
+    try:
+        r = requests.get(url, headers=hdr, timeout=20)
+        m = re.search(r'"(?:LTP|CurrRate|PrevClose)"\s*:\s*"?([\d,]+\.?\d*)"?', r.text)
+        if r.ok and m:
+            return float(m.group(1).replace(",", "")), TODAY
+        log(f"  bse {scrip}: no price in response (HTTP {r.status_code})")
+    except Exception as e:
+        log(f"  bse {scrip} failed: {e}")
+    return None
+
+
 def google_price(gsym: str):
     """Fallback: last price from the Google Finance quote page, e.g. "KRT:NSE" or "544481:BOM".
     Returns (price, date) or None."""
@@ -89,9 +128,21 @@ def google_price(gsym: str):
 
 
 def fred_gsec():
-    """Return (yield_decimal, observation_date) from FRED/OECD monthly 10Y series, or None."""
+    """Return (yield_decimal, observation_date) from FRED/OECD monthly 10Y series, or None.
+    Uses the official API when the FRED_API_KEY secret is set (reliable from GitHub), else the CSV."""
     import requests
 
+    key = os.getenv("FRED_API_KEY")
+    if key:
+        try:
+            r = requests.get("https://api.stlouisfed.org/fred/series/observations",
+                             params={"series_id": "INDIRLTLT01STM", "api_key": key, "file_type": "json",
+                                     "sort_order": "desc", "limit": 6}, timeout=30)
+            r.raise_for_status()
+            obs = [o for o in r.json()["observations"] if o["value"] not in ("", ".")]
+            return float(obs[0]["value"]) / 100.0, dt.date.fromisoformat(obs[0]["date"])
+        except Exception as e:
+            log(f"  FRED API failed: {e}")
     try:
         r = requests.get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDIRLTLT01STM", headers=UA, timeout=30)
         r.raise_for_status()
@@ -119,7 +170,16 @@ def refresh(md: dict) -> dict:
     for key, (nse, bse) in TICKERS.items():
         prev = md["prices"][key]
         got, src = None, None
-        for sym in (f"{nse}.NS", f"{bse}.BO"):
+        tried = {f"{nse}.NS", f"{bse}.BO"}
+        for sym in [f"{nse}.NS", f"{bse}.BO"] + [None]:
+            if sym is None:  # fixed codes failed: let Yahoo tell us its symbol
+                for alt in yahoo_search(NAMES[key], tried):
+                    res = yahoo_history(alt)
+                    if res:
+                        got, src = res, f"Yahoo Finance ({alt}, via search)"
+                        log(f"  {key}: found on Yahoo as {alt} — consider adding it to TICKERS")
+                        break
+                break
             res = yahoo_history(sym)
             if res:
                 got, src = res, f"Yahoo Finance ({sym})"
@@ -131,13 +191,14 @@ def refresh(md: dict) -> dict:
                 for k, v in (("biret_52w_high", hi), ("biret_52w_low", lo)):
                     md[k] = accept(md[k], v, when, src + ", 1y daily range", PRICE_STALE_DAYS, k)
         else:
-            g, gsym = None, None
-            for gsym in (f"{nse}:NSE", f"{bse}:BOM"):
-                g = google_price(gsym)
-                if g:
-                    break
+            g, gsrc = bse_price(bse), f"BSE quote API ({bse})"
+            if not g:
+                for gsym in (f"{nse}:NSE", f"{bse}:BOM"):
+                    g, gsrc = google_price(gsym), f"Google Finance ({gsym})"
+                    if g:
+                        break
             if g:
-                md["prices"][key] = accept(prev, g[0], g[1], f"Google Finance ({gsym})", PRICE_STALE_DAYS, key)
+                md["prices"][key] = accept(prev, g[0], g[1], gsrc, PRICE_STALE_DAYS, key)
             else:
                 log(f"  {key}: all sources failed; keeping last good value")
                 md["prices"][key] = {**prev, "status": "kept"}

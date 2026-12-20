@@ -892,6 +892,8 @@ put(cv, "B2", "Brookfield India Real Estate Trust (NSE: BIRET)", TITLE)
 cv["B2"].font = Font(name=FONT, size=18, bold=True, color=NAVY)
 put(cv, "B3", "Independent valuation model — NAV, DCF, FFO/AFFO, DDM and trading comparables", SUB)
 put(cv, "B4", f"Market data as of {MD['prices']['BIRET']['date']} (auto-refreshed) | Fundamentals as at 30-Sep-2026 (Q2 FY27) | ₹ million unless stated", SUB)
+AUTHOR = "Malaveka"   # <-- edit your name here
+put(cv, "B5", f"Prepared by {AUTHOR}", BOLD)
 put(cv, "B6", "Sheet", bold=True)
 put(cv, "C6", "What it does", bold=True)
 idx = [
@@ -924,6 +926,7 @@ put(cv, "C25", "1) Pick a scenario on Inputs!C22.  2) Adjust cap rates on Portfo
 put(cv, "B26", "Disclaimer", bold=True)
 put(cv, "C26", "Educational project built from public disclosures. Some figures are derived or assumed (flagged in cell notes). Not investment advice.")
 cv["C26"].alignment = Alignment(wrap_text=True)
+cv.row_dimensions[26].height = 28
 
 src = ws_new("Sources", "Sources & Notes", "All figures accessed December 2026.", {"A": 2, "B": 44, "C": 110})
 srcs = [

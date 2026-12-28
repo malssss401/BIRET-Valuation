@@ -1,5 +1,5 @@
 {
-  "run_utc": "2026-12-25T17:44:55Z",
+  "run_utc": "2026-12-28T21:30:24Z",
   "prices": {
     "BIRET": {
       "value": 317.48,
@@ -20,8 +20,8 @@
       "status": "ok"
     },
     "KRT": {
-      "value": 111.54,
-      "date": "2026-12-24",
+      "value": 111.04,
+      "date": "2026-12-28",
       "source": "Yahoo Finance (KRT-RR.NS)",
       "status": "ok"
     },

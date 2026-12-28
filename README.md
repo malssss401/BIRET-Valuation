@@ -6,15 +6,15 @@ An Excel valuation of India's only fully institutionally managed office REIT. It
 
 <!-- AUTO:START -->
 > **Base case:** blended value **₹341 / unit** vs CMP ₹317.48 (24-Dec-2026) → **+7.5%** (neutral); FY28E distribution yield 7.7%; P/NAV 0.81x; implied cap rate at CMP 7.62%.  
-> Market data auto-refreshed 25-Dec-2026 11:14 PM IST (all feeds live). Fundamentals as at 30-Sep-2026 (Q2 FY27). Educational project, not investment advice.
+> Market data auto-refreshed 29-Dec-2026 03:00 AM IST (all feeds live). Fundamentals as at 30-Sep-2026 (Q2 FY27). Educational project, not investment advice.
 
 | Method | Low | Base | High | Weight |
 |---|---:|---:|---:|---:|
 | NAV — direct cap (±25 bps cap) | 322 | 338 | 355 | 30% |
 | DCF — asset level (±50 bps discount) | 295 | 310 | 325 | 40% |
 | DDM — distributions (±50 bps Ke) | 362 | 387 | 414 | 30% |
-| Peer P/NAV (office peers, min–max) | 319 | 346 | 354 | — |
-| Peer distribution yield (min–max) | 369 | 396 | 467 | — |
+| Peer P/NAV (office peers, min–max) | 319 | 344 | 354 | — |
+| Peer distribution yield (min–max) | 369 | 394 | 467 | — |
 | 52-week trading range | 300 | 317 | 376 | — |
 | **Blended target** | | **341** | | 100% |
 <!-- AUTO:END -->

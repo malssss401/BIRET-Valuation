@@ -1,46 +1,46 @@
 {
-  "run_utc": "2026-12-28T21:30:24Z",
+  "run_utc": "2026-12-29T18:50:28Z",
   "prices": {
     "BIRET": {
-      "value": 317.48,
-      "date": "2026-12-24",
+      "value": 320.56,
+      "date": "2026-12-28",
       "source": "Yahoo Finance (BIRET.NS)",
       "status": "ok"
     },
     "EMBASSY": {
-      "value": 426.69,
-      "date": "2026-12-24",
+      "value": 426.04,
+      "date": "2026-12-28",
       "source": "Yahoo Finance (EMBASSY.NS)",
       "status": "ok"
     },
     "MINDSPACE": {
-      "value": 509.48,
-      "date": "2026-12-24",
+      "value": 507.99,
+      "date": "2026-12-28",
       "source": "Yahoo Finance (MINDSPACE.NS)",
       "status": "ok"
     },
     "KRT": {
-      "value": 111.04,
-      "date": "2026-12-28",
+      "value": 111.0,
+      "date": "2026-12-29",
       "source": "Yahoo Finance (KRT-RR.NS)",
       "status": "ok"
     },
     "NXST": {
-      "value": 163.93,
-      "date": "2026-12-24",
+      "value": 164.22,
+      "date": "2026-12-28",
       "source": "Yahoo Finance (NXST.NS)",
       "status": "ok"
     }
   },
   "biret_52w_high": {
     "value": 375.69,
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "source": "Yahoo Finance (BIRET.NS), 1y daily range",
     "status": "ok"
   },
   "biret_52w_low": {
     "value": 300.0,
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "source": "Yahoo Finance (BIRET.NS), 1y daily range",
     "status": "ok"
   },

@@ -5,17 +5,17 @@
 An Excel valuation of India's only fully institutionally managed office REIT. It uses **NAV (direct cap), asset-level DCF, FFO/AFFO, DDM and trading comps**. A **daily Python + GitHub Actions pipeline** refreshes the market inputs and rebuilds the model, memo and charts.
 
 <!-- AUTO:START -->
-> **Base case:** blended value **₹341 / unit** vs CMP ₹320.56 (28-Dec-2026) → **+6.5%** (neutral); FY28E distribution yield 7.6%; P/NAV 0.82x; implied cap rate at CMP 7.57%.  
-> Market data auto-refreshed 30-Dec-2026 12:20 AM IST (all feeds live). Fundamentals as at 30-Sep-2026 (Q2 FY27). Educational project, not investment advice.
+> **Base case:** blended value **₹341 / unit** vs CMP ₹319.44 (29-Dec-2026) → **+6.9%** (neutral); FY28E distribution yield 7.7%; P/NAV 0.81x; implied cap rate at CMP 7.59%.  
+> Market data auto-refreshed 31-Dec-2026 04:51 AM IST (all feeds live). Fundamentals as at 30-Sep-2026 (Q2 FY27). Educational project, not investment advice.
 
 | Method | Low | Base | High | Weight |
 |---|---:|---:|---:|---:|
 | NAV — direct cap (±25 bps cap) | 322 | 338 | 355 | 30% |
 | DCF — asset level (±50 bps discount) | 295 | 310 | 325 | 40% |
 | DDM — distributions (±50 bps Ke) | 362 | 387 | 415 | 30% |
-| Peer P/NAV (office peers, min–max) | 319 | 344 | 353 | — |
-| Peer distribution yield (min–max) | 368 | 394 | 465 | — |
-| 52-week trading range | 300 | 321 | 376 | — |
+| Peer P/NAV (office peers, min–max) | 317 | 344 | 354 | — |
+| Peer distribution yield (min–max) | 367 | 394 | 467 | — |
+| 52-week trading range | 300 | 319 | 376 | — |
 | **Blended target** | | **341** | | 100% |
 <!-- AUTO:END -->
 
